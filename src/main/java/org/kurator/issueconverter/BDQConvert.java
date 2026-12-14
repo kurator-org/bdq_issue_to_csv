@@ -457,7 +457,12 @@ public class BDQConvert {
 						while (i.hasNext()) { 
 							String line = i.next().trim();
 							line = line.replaceFirst("\\|", "").trim();
-							ArrayList<String> cells = new ArrayList<String>(Arrays.asList(line.split("\\|")));
+							// Split on cell delimiters only: a pipe escaped in Markdown as \| is part of
+							// the value (e.g. a regular expression in a Source Authority), and is unescaped.
+							ArrayList<String> cells = new ArrayList<String>();
+							for (String cell : line.split("(?<!\\\\)\\|")) {
+								cells.add(cell.replace("\\|", "|"));
+							}
 							Iterator<String> i2 = cells.iterator();
 							String header = i2.next().replaceAll("\\*", "").trim();
 							if (!header.equals("-----") && !header.equals("TestField")) { 
