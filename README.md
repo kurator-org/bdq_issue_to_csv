@@ -12,7 +12,7 @@ This is a small, special purpose, Java utility for for converting the issue meta
 
 **Note: As of 2026-12-14, the Markdown tables in the issues of the BDQ SingleRecord Tests can be kept up to date from the source of truth (rs.tdwg.org `bdq-source`, read from the assembled `bdqtest/bdqtest.csv` on its `bdq` branch) by the backport scripts in tdwg/bdq, [tg2/_build_review/tools/backport/](https://github.com/tdwg/bdq/tree/master/tg2/_build_review/tools/backport): this utility goes from the issue tables to csv, and the backport scripts go from the csv of the current Tests back to the issue tables. The two are meant to round trip: the backport scripts write each list (Information Elements, Parameter(s), Source Authority, Examples) one value per row, the first on the field's row and the rest on rows with an empty TestField, which this utility joins back with commas; and they escape a `|` in a value as `\|`, which this utility keeps (from commit `7104089`). So the values this utility reads from an updated table are those of the source (the backport's `check_tables.py` checks this by parsing the tables the same way). The csv this utility writes has its own column names and adds columns from the mapping files (e.g. GUIDs, Use Cases), so the round trip is of the values in the tables, not of whole files.**
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.14057551.svg)](https://doi.org/10.5281/zenodo.14057551)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.13937570.svg)](https://doi.org/10.5281/zenodo.13937570)
 
 
 ## Building ##
